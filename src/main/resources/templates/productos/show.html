@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/default :: layout(~{::title}, ~{}, ~{::nav}, ~{::content})}">
+<head>
+    <title>Detalle del Producto</title>
+</head>
+<body>
+<nav th:fragment="nav" aria-label="breadcrumb">
+    <ol class="breadcrumb my-3">
+        <li class="breadcrumb-item"><a th:href="@{/productos}">Inicio</a></li>
+        <li class="breadcrumb-item"><a th:href="@{/productos}">Mantenimiento</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Detalle</li>
+    </ol>
+</nav>
+
+<th:block th:fragment="content">
+    <div class="card mb-3">
+        <div class="card-header bg-info text-white">
+            <i class="fa fa-eye"></i> Detalle del Producto
+        </div>
+        <div class="card-body">
+            <h5 class="card-title"><strong th:text="${producto.nombre}">Nombre</strong></h5>
+            <hr>
+            <p class="card-text"><strong>Precio:</strong> <span th:text="${'S/ ' + producto.precio}">S/ 0.00</span></p>
+            <p class="card-text"><strong>Stock Disponible:</strong> <span th:text="${producto.stock}">0</span> unidades</p>
+            <p class="card-text"><strong>Descripción:</strong> <span th:text="${producto.descripcion}">Sin descripción</span></p>
+
+            <div th:if="${producto.imagen_nombre}" class="mb-3">
+                <img th:src="@{/productos/images/{img}(img=${producto.imagen_nombre})}" class="img-thumbnail" style="max-width: 250px;">
+            </div>
+        </div>
+        <div class="card-footer">
+            <a th:href="@{/productos}" class="btn btn-secondary"><i class="fa fa-arrow-left"></i> Volver al Mantenimiento</a>
+        </div>
+    </div>
+</th:block>
+</body>
+</html>

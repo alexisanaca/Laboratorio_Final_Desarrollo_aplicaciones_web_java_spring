@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/default :: layout(~{::title}, ~{::assets}, ~{::nav}, ~{::content})}">
+<head>
+    <title>Lista de Productos</title>
+    <th:block th:fragment="assets">
+    </th:block>
+</head>
+<body>
+<nav th:fragment="nav" aria-label="breadcrumb">
+    <ol class="breadcrumb my-3">
+        <li class="breadcrumb-item"><a href="#">Inicio</a></li>
+        <li class="breadcrumb-item"><a href="#">Mantenimiento</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Productos</li>
+    </ol>
+</nav>
+<th:block th:fragment="content">
+    <div class="card">
+        <div class="card-header">
+            Lista de Productos
+        </div>
+
+        <div class="card-body">
+            <div th:if="${success}" class="alert alert-success alert-dismissible fade show mb-3" role="alert">
+                <strong th:text="${success}"></strong>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <form th:action="@{/productos}" method="get" class="mb-3">
+                <div class="input-group" style="max-width: 500px; display: flex; gap: 5px;">
+                    <input type="text" name="search" th:value="${search}" class="form-control" placeholder="Buscar producto por nombre...">
+                    <button class="btn btn-primary" type="submit">Buscar</button>
+                    <a th:href="@{/productos}" class="btn btn-secondary">Limpiar</a>
+                </div>
+            </form>
+
+            <table class="table table-borderless table-striped mb-0">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Categor&iacute;a</th>
+                    <th>Nombre</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Image</th>
+                    <th width="300">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="producto : ${productos}">
+                    <td th:text="${producto.id}"/>
+                    <td th:text="${producto.categoria.nombre}"/>
+                    <td th:text="${producto.nombre}"/>
+                    <td th:text="${'S/' + producto.precio}"/>
+                    <td th:text="${producto.stock}"/>
+                    <td></td>
+                    <td class="text-left">
+                        <a th:href="@{/productos/show/} + ${producto.id}" class="btn btn-info btn-sm"><i class="fa fa-eye"></i> Mostrar</a>
+                        <a th:href="@{/productos/edit/} + ${producto.id}" class="btn btn-warning btn-sm"><i class="fa fa-edit"></i> Editar</a>
+                        <a th:href="@{/productos/delete/} + ${producto.id}" class="btn btn-danger btn-sm"><i class="fa fa-trash"></i> Eliminar</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer">
+            <a th:href="@{/productos/create}" class="btn btn-success"><i class="fa fa-plus"></i> Nuevo</a>
+        </div>
+    </div>
+</th:block>
+</body>
+</html>

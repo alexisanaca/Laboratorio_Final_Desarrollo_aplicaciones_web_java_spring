@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/default :: layout(~{::title}, ~{}, ~{::nav}, ~{::content})}">
+<head>
+    <title>Crear Producto</title>
+</head>
+<body>
+<nav th:fragment="nav" aria-label="breadcrumb">
+    <ol class="breadcrumb my-3">
+        <li class="breadcrumb-item"><a th:href="@{/productos}">Inicio</a></li>
+        <li class="breadcrumb-item"><a th:href="@{/productos}">Mantenimiento</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Crear</li>
+    </ol>
+</nav>
+
+<th:block th:fragment="content">
+    <form th:action="@{/productos/store}" method="post" enctype="multipart/form-data" th:object="${producto}">
+        <div class="card mb-3">
+            <div class="card-header">
+                Crear Producto
+            </div>
+            <div class="card-body">
+
+                <div class="form-group">
+                    <label th:for="id_categoria">Categoría</label>
+                    <select id="id_categoria" th:field="*{categoria}" class="form-control" required="required">
+                        <option value="">-- Seleccione una categoría --</option>
+                        <option th:each="cat : ${categorias}" th:value="${cat.id}" th:text="${cat.nombre}"></option>
+                    </select>
+                </div>
+
+                <div class="form-group mt-3">
+                    <label th:for="nombre">Nombre</label>
+                    <input type="text" id="nombre" th:field="*{nombre}" class="form-control" required="required" maxlength="128"/>
+                </div>
+
+                <div class="form-group mt-3">
+                    <label th:for="descripcion">Descripción</label>
+                    <textarea id="descripcion" th:field="*{descripcion}" class="form-control" maxlength="256" rows="3"></textarea>
+                </div>
+
+                <div class="form-group mt-3">
+                    <label th:for="precio">Precio</label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <div class="input-group-text">S/</div>
+                        </div>
+                        <input type="number" id="precio" th:field="*{precio}" class="form-control" step="0.01" min="0" />
+                    </div>
+                </div>
+
+                <div class="form-group mt-3">
+                    <label th:for="stock">Stock</label>
+                    <input type="number" id="stock" th:field="*{stock}" class="form-control" step="1" min="0" />
+                </div>
+
+                <div class="form-group mt-3">
+                    <label th:for="file">Imagen</label>
+                    <input type="file" id="file" name="file" class="form-control">
+                </div>
+
+            </div>
+            <div class="card-footer">
+                <button type="submit" class="btn btn-success"><i class="fa fa-save"></i> Guardar</button>
+                <a th:href="@{/productos}" class="btn btn-secondary"><i class="fa fa-times"></i> Cancelar</a>
+            </div>
+        </div>
+    </form>
+</th:block>
+</body>
+</html>
